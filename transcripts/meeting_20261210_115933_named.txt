@@ -1,0 +1,11 @@
+[00:00] ibrahim: Bonjour Amine, comment vas-tu ?
+[00:02] amine: Salut Bramhi, je vais bien, merci et toi.
+[00:05] ibrahim: Très bien, merci.
+[00:08] ibrahim: Qu'est-ce que tu fais aujourd'hui ?
+[00:10] amine: Aujourd'hui je vais à l'université.
+[00:12] amine: J'ai plusieurs cours à suivre.
+[00:14] ibrahim: Tu aimes tes études ?
+[00:15] amine: Oui, beaucoup, mais parfois les cours sont difficiles.
+[00:18] amine: Et toi, t'es étu-te quoi ?
+[00:20] ibrahim: J'ai tu dit l'informatique.
+[00:21] ibrahim: J'aime beaucoup les nouvelles technologies.

@@ -1,0 +1,14 @@
+# Python 3.11 runtime dependencies. CPU torch wheels are installed in Dockerfile.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+faster-whisper==1.1.1
+speechbrain==1.0.3
+huggingface-hub==0.26.5
+librosa==0.10.2.post1
+numpy==1.26.4
+soundfile==0.12.1
+matplotlib==3.9.3
+sounddevice==0.5.1
+PyAudio==0.2.14
+sentencepiece==0.2.0

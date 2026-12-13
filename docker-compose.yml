@@ -1,0 +1,35 @@
+services:
+  audio-workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_UID: "${APP_UID:-1000}"
+        APP_GID: "${APP_GID:-1000}"
+    image: audio-workbench:local
+    container_name: audio-workbench
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    environment:
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB:-200}"
+      MAX_AUDIO_SECONDS: "${MAX_AUDIO_SECONDS:-7200}"
+      HF_HOME: /home/app/.cache/huggingface
+      XDG_CACHE_HOME: /home/app/.cache
+      HOME: /home/app
+      MPLBACKEND: Agg
+    volumes:
+      - ./recordings:/app/recordings
+      - ./transcripts:/app/transcripts
+      - ./vad_output:/app/vad_output
+      - ./people:/app/people
+      - model_cache:/home/app/.cache
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30m
+      retries: 3
+volumes:
+  model_cache:

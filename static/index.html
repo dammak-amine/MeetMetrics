@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Audio Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">◉</span><span>Audio<span class="muted">Workbench</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#overview" class="active">Overview</a><a href="#studio">Audio studio</a>
+      <a href="#enrollment">Speaker enrollment</a><a href="#library">Library</a>
+    </nav>
+    <div class="side-note"><span class="pulse"></span> Private workspace<br><small>Audio stays on your server</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="eyebrow">LOCAL AUDIO TOOLS</span><h1>Audio Workbench</h1></div><div id="status" class="status"><span class="pulse"></span> Checking service</div></header>
+    <section id="overview" class="section">
+      <div class="section-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Your audio at a glance</h2></div><a class="button secondary" href="#studio">＋ Process audio</a></div>
+      <div class="stats"><article class="stat"><span>ENROLLED SPEAKERS</span><strong id="speakerCount">—</strong><small>Voice profiles available</small></article><article class="stat"><span>RECENT RECORDINGS</span><strong id="recordingCount">—</strong><small>Saved in your workspace</small></article><article class="stat"><span>TRANSCRIPTS</span><strong id="transcriptCount">—</strong><small>Generated text results</small></article></div>
+      <div class="feature-row"><span class="feature-icon">◉</span><div><strong>Ready when you are</strong><p>Record or upload audio, then choose transcription, speaker identification, and speech activity detection.</p></div><span class="feature-tags">TRANSCRIBE&nbsp; · &nbsp;IDENTIFY&nbsp; · &nbsp;VAD</span></div>
+    </section>
+    <section id="studio" class="section">
+      <div class="section-heading"><div><span class="eyebrow">CAPTURE & ANALYZE</span><h2>Audio studio</h2></div></div>
+      <div class="studio-grid">
+        <article class="panel"><div class="panel-title"><span class="step">01</span><div><h3>Record from microphone</h3><p>Capture audio in your browser and send it to the workspace.</p></div></div>
+          <div class="record-box"><div class="record-indicator" id="recordIndicator">●</div><div><strong id="recordLabel">Microphone ready</strong><small id="recordTimer">Browser permission is requested when you start.</small></div></div>
+          <div class="button-row"><button id="recordStart" class="button primary">● Start recording</button><button id="recordStop" class="button secondary" disabled>Stop</button></div>
+          <audio id="preview" controls hidden></audio><button id="uploadRecorded" class="button secondary full" hidden>Upload recording</button>
+        </article>
+        <article class="panel"><div class="panel-title"><span class="step">02</span><div><h3>Upload an audio file</h3><p>WAV, FLAC, or OGG · up to <span id="limitText">200 MB</span></p></div></div>
+          <label id="dropzone" class="dropzone"><input id="audioFile" type="file" accept=".wav,.flac,.ogg,audio/wav,audio/flac,audio/ogg"><span class="upload-icon">↑</span><strong>Choose an audio file</strong><small>or drag and drop it here</small></label>
+          <audio id="filePreview" controls hidden></audio><div id="fileMeta" class="file-meta"></div>
+        </article>
+      </div>
+      <article class="panel process-panel"><div class="panel-title"><span class="step">03</span><div><h3>Choose what to run</h3><p>Processing uses the existing local speech models and VAD logic.</p></div></div>
+        <div class="checks"><label><input type="checkbox" name="operation" value="transcription" checked><span><b>Transcription</b><small>Recognize speech and timestamps</small></span></label><label><input type="checkbox" name="operation" value="identification" checked><span><b>Speaker identification</b><small>Match segments to enrolled voices</small></span></label><label><input type="checkbox" name="operation" value="vad" checked><span><b>Voice activity detection</b><small>Find speech intervals and clips</small></span></label></div>
+        <div class="process-actions"><div id="selectedAudio" class="selected-audio">Select or record an audio file to begin.</div><button id="processButton" class="button primary" disabled>Process audio →</button></div>
+      </article>
+      <div id="jobState" class="job-state" hidden></div><div id="results" class="results" hidden></div>
+    </section>
+    <section id="enrollment" class="section">
+      <div class="section-heading"><div><span class="eyebrow">VOICE PROFILES</span><h2>Speaker enrollment</h2></div></div>
+      <div class="studio-grid">
+        <article class="panel"><div class="panel-title"><span class="step">＋</span><div><h3>Add voice samples</h3><p>Samples are added to the speaker’s existing profile and are never replaced.</p></div></div>
+          <form id="enrollForm"><label class="field-label" for="speakerName">Speaker name</label><input id="speakerName" name="name" maxlength="64" required placeholder="e.g. Alex Morgan"><label class="field-label" for="speakerFiles">WAV sample files</label><input id="speakerFiles" type="file" accept=".wav,audio/wav" multiple required><small class="helper">Use clear speech samples. Each file is validated as audio before it is saved.</small><button class="button primary" type="submit">Add samples</button></form>
+        </article>
+        <article class="panel"><div class="panel-title"><span class="step">◎</span><div><h3>Enrolled speakers</h3><p>Speaker profiles used for identification.</p></div></div><div id="speakerList" class="speaker-list"></div></article>
+      </div>
+    </section>
+    <section id="library" class="section">
+      <div class="section-heading"><div><span class="eyebrow">SAVED OUTPUTS</span><h2>Recent files</h2></div><button id="refresh" class="button secondary">Refresh</button></div>
+      <div class="library-grid"><article class="panel"><h3>Recordings</h3><div id="recordingList" class="file-list"></div></article><article class="panel"><h3>Transcripts</h3><div id="transcriptList" class="file-list"></div></article></div>
+    </section>
+    <footer>Audio Workbench <span>Processing runs locally on this server.</span></footer>
+  </main>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
